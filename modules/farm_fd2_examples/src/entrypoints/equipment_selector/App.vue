@@ -46,18 +46,6 @@
         <td>{{ required }}</td>
       </tr>
       <tr>
-        <td>showValidityStyling</td>
-        <td>
-          <BFormCheckbox
-            id="styling-checkbox"
-            data-cy="styling-checkbox"
-            switch
-            v-model="validity.showStyling"
-          />
-        </td>
-        <td>{{ validity.showStyling }}</td>
-      </tr>
-      <tr>
         <td>selected</td>
         <td>
           <BButton
@@ -85,6 +73,18 @@
           </BButton>
         </td>
         <td>{{ form.selected }}</td>
+      </tr>
+      <tr>
+        <td>showValidityStyling</td>
+        <td>
+          <BFormCheckbox
+            id="styling-checkbox"
+            data-cy="styling-checkbox"
+            switch
+            v-model="validity.showStyling"
+          />
+        </td>
+        <td>{{ validity.showStyling }}</td>
       </tr>
     </tbody>
   </table>
