@@ -29,6 +29,7 @@
       <tr>
         <th>Prop</th>
         <th>Control</th>
+        <th>Value</th>
       </tr>
     </thead>
     <tbody>
@@ -42,6 +43,7 @@
             v-model="required"
           />
         </td>
+        <td>{{ required }}</td>
       </tr>
       <tr>
         <td>showValidityStyling</td>
@@ -53,6 +55,7 @@
             v-model="validity.showStyling"
           />
         </td>
+        <td>{{ validity.showStyling }}</td>
       </tr>
       <tr>
         <td>selected</td>
@@ -64,8 +67,9 @@
             size="sm"
             v-on:click="this.form.selected.push('Tractor')"
           >
-            Select Tractor
+            Tractor
           </BButton>
+          <br />
           <BButton
             id="remove-button"
             data-cy="remove-button"
@@ -80,6 +84,7 @@
             Remove Last
           </BButton>
         </td>
+        <td>{{ form.selected }}</td>
       </tr>
     </tbody>
   </table>
@@ -114,48 +119,48 @@
 </template>
 
 <script>
-import EquipmentSelector from '@comps/EquipmentSelector/EquipmentSelector.vue';
+  import EquipmentSelector from '@comps/EquipmentSelector/EquipmentSelector.vue';
 
-export default {
-  components: {
-    EquipmentSelector,
-  },
-  data() {
-    return {
-      required: true,
-      form: {
-        selected: [],
-      },
-      validity: {
-        showStyling: false,
-        selected: false,
-      },
-      createdCount: 0,
-    };
-  },
-  methods: {},
-  watch: {},
-  computed: {
-    pageDoneLoading() {
-      return this.createdCount == 2;
+  export default {
+    components: {
+      EquipmentSelector,
     },
-  },
-  created() {
-    this.createdCount++;
-  },
-};
+    data() {
+      return {
+        required: true,
+        form: {
+          selected: [],
+        },
+        validity: {
+          showStyling: false,
+          selected: false,
+        },
+        createdCount: 0,
+      };
+    },
+    methods: {},
+    watch: {},
+    computed: {
+      pageDoneLoading() {
+        return this.createdCount == 2;
+      },
+    },
+    created() {
+      this.createdCount++;
+    },
+  };
 </script>
 
 <style>
-@import url('@css/fd2-examples.css');
-@import url('@css/fd2-mobile.css');
+  @import url('@css/fd2-examples.css');
+  @import url('@css/fd2-mobile.css');
 
-/**
+  /**
  * This ensures that the css for this file is picked up by the builder.
  * Not sure why this is necessary, but without it the css imports
  * above are not processed.
  */
-selector-base-hack {
-  display: none;
-}
+  selector-base-hack {
+    display: none;
+  }
 </style>
